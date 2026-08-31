@@ -5,10 +5,8 @@ import (
 )
 
 func render752(log []string, dst *excelize.File) error {
-	t := "7.5.2"
-
 	// 模板
-	tpl, err := openTpl(t + ".xlsx")
+	tpl, err := openTpl(t752 + ".xlsx")
 	if err != nil {
 		return err
 	}
@@ -67,7 +65,7 @@ func render752(log []string, dst *excelize.File) error {
 	}
 
 	// 复制 sheet 页面
-	err = copySheet(tpl, dst, sheet, t)
+	err = copySheet(tpl, dst, sheet, t752)
 	if err != nil {
 		return err
 	}

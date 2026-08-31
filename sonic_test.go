@@ -7,7 +7,7 @@ import (
 )
 
 func Test_CaseID(t *testing.T) {
-	str := `{"CASE_ID":"TC_EVSE_DC_VTB_DIN_7_6_2_1","V_CP_OFF_MS":"","V_I_DROP_MS":"","V_V_DROP_MS":"","V_SCREEN_SHOT":""}`
+	str := `{"CASE_ID":"TC_EVSE_DC_VTB_DIN_7_5_4_1","V_CP_OFF_MS":"","V_I_DROP_MS":"","V_V_DROP_MS":"","V_SCREEN_SHOT":""}`
 
 	id, err := sonic.Get([]byte(str))
 	if err != nil {

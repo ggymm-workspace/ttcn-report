@@ -13,6 +13,7 @@ import (
 )
 
 var (
+	img   = map[string]string{}
 	body  = map[string]string{}
 	logs  = map[string][]string{}
 	sheet = "Sheet1"
@@ -146,54 +147,54 @@ func main() {
 	// 生成 excel 文件
 	for k, log := range logs {
 		switch k {
-		case "7.5.1":
+		case t751:
 			err = render751(log, dst)
-		case "7.5.2":
+		case t752:
 			err = render752(log, dst)
-		case "7.6.2":
-			err = render762(log, dst)
-		case "7.6.3":
-			err = render763(log, dst)
-		case "7.6.4":
-			err = render764(log, dst)
-		case "7.6.5.1":
-			err = render7651(log, dst)
-		case "7.6.5.2":
-			err = render7652(log, dst)
-		case "7.6.5.3":
-			err = render7653(log, dst)
-		case "7.6.5.4":
-			err = render7654(log, dst)
-		case "7.6.7":
-			err = render767(log, dst)
-		case "7.6.8":
-			err = render768(log, dst) // TODO: 未完成
-		case "7.6.9":
-			err = render769(log, dst)
-		case "7.6.10":
-			err = render7610(log, dst)
-		case "7.6.11":
-			err = render7611(log, dst)
-		case "7.6.12":
-			err = render7612(log, dst)
-		case "7.6.13":
-			err = render7613(log, dst)
-		case "7.6.14":
-			err = render7614(log, dst)
-		case "7.6.15":
-			err = render7615(log, dst)
-		case "7.6.16":
-			err = render7616(log, dst) // TODO: 未完成
-		case "7.6.17":
-			err = render7617(log, dst)
-		case "7.6.18":
-			err = render7618(log, dst)
-		case "7.6.19":
-			err = render7619(log, dst)
-		case "7.6.20":
-			err = render7620(log, dst) // TODO: 未完成
-		case "7.6.21":
-			err = render7621(log, dst) // TODO: 未完成
+		case t754:
+			err = render754(log, dst)
+		case t755:
+			err = render755(log, dst)
+		case t756:
+			err = render756(log, dst)
+		case t7571:
+			err = render7571(log, dst)
+		case t7572:
+			err = render7572(log, dst)
+		case t7573:
+			err = render7573(log, dst)
+		case t7574:
+			err = render7574(log, dst)
+		case t759:
+			err = render759(log, dst)
+		case t7510:
+			err = render7510(log, dst) // TODO: 未完成
+		case t7511:
+			err = render7511(log, dst)
+		case t7512:
+			err = render7512(log, dst)
+		case t7513:
+			err = render7513(log, dst)
+		case t7514:
+			err = render7514(log, dst)
+		case t7515:
+			err = render7515(log, dst)
+		case t7516:
+			err = render7516(log, dst)
+		case t7517:
+			err = render7517(log, dst)
+		case t7518:
+			err = render7518(log, dst) // TODO: 未完成
+		case t7519:
+			err = render7519(log, dst)
+		case t7520:
+			err = render7520(log, dst)
+		case t7521:
+			err = render7521(log, dst)
+		case t7522:
+			err = render7522(log, dst) // TODO: 未完成
+		case t7523:
+			err = render7523(log, dst) // TODO: 未完成
 		}
 		if err != nil {
 			fmt.Printf("[error] render %s error: %s\n", k, err)

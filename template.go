@@ -9,24 +9,24 @@ import (
 
 //go:embed 7.5.1.xlsx
 //go:embed 7.5.2.xlsx
-//go:embed 7.6.2.xlsx
-//go:embed 7.6.3.xlsx
-//go:embed 7.6.4.xlsx
-//go:embed 7.6.5.1.xlsx
-//go:embed 7.6.5.2.xlsx
-//go:embed 7.6.5.3.xlsx
-//go:embed 7.6.5.4.xlsx
-//go:embed 7.6.7.xlsx
-//go:embed 7.6.9.xlsx
-//go:embed 7.6.10.xlsx
-//go:embed 7.6.11.xlsx
-//go:embed 7.6.12.xlsx
-//go:embed 7.6.13.xlsx
-//go:embed 7.6.14.xlsx
-//go:embed 7.6.15.xlsx
-//go:embed 7.6.17.xlsx
-//go:embed 7.6.18.xlsx
-//go:embed 7.6.19.xlsx
+//go:embed 7.5.4.xlsx
+//go:embed 7.5.5.xlsx
+//go:embed 7.5.6.xlsx
+//go:embed 7.5.7.1.xlsx
+//go:embed 7.5.7.2.xlsx
+//go:embed 7.5.7.3.xlsx
+//go:embed 7.5.7.4.xlsx
+//go:embed 7.5.9.xlsx
+//go:embed 7.5.11.xlsx
+//go:embed 7.5.12.xlsx
+//go:embed 7.5.13.xlsx
+//go:embed 7.5.14.xlsx
+//go:embed 7.5.15.xlsx
+//go:embed 7.5.16.xlsx
+//go:embed 7.5.17.xlsx
+//go:embed 7.5.19.xlsx
+//go:embed 7.5.20.xlsx
+//go:embed 7.5.21.xlsx
 var templates embed.FS
 
 func openTpl(filename string) (*excelize.File, error) {

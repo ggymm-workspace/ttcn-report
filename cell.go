@@ -15,6 +15,9 @@ func setCell(tpl *excelize.File, params map[string]string) error {
 		return err
 	}
 
+	// 缓存已转换的样式，避免为相同样式的单元格重复创建
+	styleCache := make(map[int]int)
+
 	for i := range rows {
 		for j := range rows[i] {
 			cell, _ := excelize.CoordinatesToCellName(j+1, i+1)
@@ -25,7 +28,7 @@ func setCell(tpl *excelize.File, params map[string]string) error {
 					continue
 				}
 				// 处理图片
-				if strings.HasSuffix(label, "图片") {
+				if strings.HasSuffix(label, "_图片") {
 					if len(value) == 0 || !exists(value) {
 						// 如果图片地址为空
 						// 如果图片文件不存在，则不执行后续的逻辑
@@ -57,11 +60,45 @@ func setCell(tpl *excelize.File, params map[string]string) error {
 					if err != nil {
 						return err
 					}
+
+					// 设置单元格字体为 Arial
+					if err = setCellStyle(tpl, cell, styleCache); err != nil {
+						return err
+					}
 				}
 			}
 		}
 	}
 	return nil
+}
+
+func setCellStyle(tpl *excelize.File, cell string, styleCache map[int]int) error {
+	styleId, err := tpl.GetCellStyle(sheet, cell)
+	if err != nil {
+		return err
+	}
+
+	newStyleId, ok := styleCache[styleId]
+	if !ok {
+		style, err1 := tpl.GetStyle(styleId)
+		if err1 != nil {
+			return err1
+		}
+		if style == nil {
+			style = new(excelize.Style)
+		}
+		if style.Font == nil {
+			style.Font = new(excelize.Font)
+		}
+		style.Font.Family = "Arial"
+		newStyleId, err1 = tpl.NewStyle(style)
+		if err1 != nil {
+			return err1
+		}
+		styleCache[styleId] = newStyleId
+	}
+
+	return tpl.SetCellStyle(sheet, cell, cell, newStyleId)
 }
 
 func imageCellSize(p string) (float64, float64) {

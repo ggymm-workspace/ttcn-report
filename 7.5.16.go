@@ -80,7 +80,7 @@ func render7516(log []string, dst *excelize.File) error {
 
 		i := ""
 		matches := regex7516.FindStringSubmatch(id)
-		if len(matches) < 2 {
+		if len(matches) >= 2 {
 			i = matches[1]
 			if len(matches) >= 3 && matches[2] != "" {
 				i = i + "_" + matches[2]

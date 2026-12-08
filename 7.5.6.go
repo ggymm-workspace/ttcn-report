@@ -8,7 +8,7 @@ import (
 )
 
 var (
-	regex764 = regexp.MustCompile(`TP(\d+)_Part([A-Za-z]+)`)
+	regex756 = regexp.MustCompile(`TP(\d+)_Part([A-Za-z]+)`)
 )
 
 func render756(log []string, dst *excelize.File) error {
@@ -30,7 +30,7 @@ func render756(log []string, dst *excelize.File) error {
 		id := caseId(s)
 
 		// 通过正则获取
-		matches := regex764.FindStringSubmatch(id)
+		matches := regex756.FindStringSubmatch(id)
 		if len(matches) != 3 {
 			continue
 		}

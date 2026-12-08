@@ -31,6 +31,10 @@ func render751(log []string, dst *excelize.File) error {
 		params["参数_8"] = v["V_IS_EVSE_STOP_NEXT_MSG"]
 		params["参数_9"] = v["V_RCV_FAILED_WRONG_CHARGE_PARAMETER"]
 
+		if b, ok := img[v["CASE_ID"]+"_"+v["V_SCREEN_SHOT"]]; ok {
+			params["参数_3_图片"] = b
+		}
+
 		if b, ok := body[v["V_BODY"]]; ok {
 			params["参数_4"] = b
 		}

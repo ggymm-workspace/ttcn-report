@@ -10,7 +10,7 @@ import (
 )
 
 func Test_Main(t *testing.T) {
-	in := "D:\\temp\\日志\\ats_test_logs_20260831160504\\ATS_Test_2026-08-31_15-52-24-MTC.log"
+	in := "D:\\temp\\ATS_Test_2026-12-08_10-04-40-MTC(1).log"
 	out := "temp.xlsx"
 
 	// 打开文件
@@ -64,12 +64,36 @@ func Test_Main(t *testing.T) {
 
 			// 获取日志内容
 			str := text[i+1 : l-1]
-			str = strings.Replace(str, `\`, "", -1) // 移除额外的转义字符
+			str = strings.Replace(str, `\"`, `"`, -1)   // 移除额外的转义字符
+			str = strings.Replace(str, `\\"`, `\"`, -1) // 移除额外的转义字符
 
 			if len(str) == 0 || len(tpl) == 0 {
 				continue
 			}
 			logs[tpl] = append(logs[tpl], str)
+		} else if strings.HasPrefix(text, `"[IMG_ID:`) {
+			// 获取 IMG_ID 和 图片 路径
+			text = text[9:]
+			var (
+				i = 1
+				l = len(text)
+			)
+			for i < l {
+				if text[i] == ']' {
+					break
+				}
+				i++
+			}
+
+			// 获取 ID
+			id := text[:i]
+
+			str := text[i+2 : len(text)-1]
+
+			if len(id) == 0 || len(str) == 0 {
+				continue
+			}
+			img[id] = str
 		} else if strings.HasPrefix(text, `"[BODY_ID:`) {
 			// 获取 BODY_ID 和 内容 字符串
 			var (

@@ -80,7 +80,7 @@ func render7515(log []string, dst *excelize.File) error {
 
 		i := ""
 		matches := regex7515.FindStringSubmatch(id)
-		if len(matches) < 2 {
+		if len(matches) >= 2 {
 			i = matches[1]
 			if len(matches) >= 3 && matches[2] != "" {
 				i = i + "_" + matches[2]
@@ -107,8 +107,12 @@ func render7515(log []string, dst *excelize.File) error {
 		params[i+"_参数_6_图片"] = v["V_SCREEN_SHOT"]
 		params[i+"_参数_7"] = v["V_BODY1"]
 
+		if b, ok := img[v["CASE_ID"]+"_"+v["V_SCREEN_SHOT"]]; ok {
+			params[i+"_参数_6_图片"] = b
+		}
+
 		if b, ok := body[v["V_BODY1"]]; ok {
-			params[i+"_参数_7"] = b
+			params[i+"_参数_7"] = b + v["V_CONCLUSION"]
 		}
 	}
 
